@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DPX-100 Fundamentals · Practice Exams</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<style>
+/* VOICE work: a certification test console, calm and exact
+   IDEA the testing-centre delivery screen: one question at a time, timer, mark for review, review grid, score report
+   PICTURE the live question itself, large, with its answer area
+   COLOUR white ground, ink #14110f, Microsoft blue #0078d4 for actions and correct marks, carmine #c1121f for misses
+   TYPE Segoe UI stack, matching the ebigpictures sites
+   LAYOUT top bar with exam, timer and progress; one centred 920px column; sticky nav bar at the bottom; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9eaf4);--mut:light-dark(#5b5f6e,#a3a7bd);--line:light-dark(#dcdee6,#2a2d44);--soft:light-dark(#f3f4fa,#161a2e);--acc:light-dark(#0078d4,#4ca3eb);--acc2:light-dark(#eff6fc,#10283f);--bad:light-dark(#c1121f,#ff7a83);--bad2:light-dark(#fde8ea,#3a1820)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",SegoeUI,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+button,select,input{font:inherit}
+.top{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:10px max(4vw,16px)}
+.top b{font-weight:600}.top .meta{display:flex;gap:18px;align-items:center;white-space:nowrap}
+.timer{font-variant-numeric:tabular-nums;font-weight:600}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+main{max-width:920px;margin:0 auto;padding:28px max(4vw,16px) 120px}
+.qhead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;color:var(--mut);font-size:14px;margin-bottom:10px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px;color:var(--ink)}
+.pill.mk{border-color:var(--acc);color:var(--acc)}
+h1,h2{font-weight:600;letter-spacing:-.01em;line-height:1.15;margin:0 0 14px}
+h1{font-size:clamp(30px,5vw,44px)}h2{font-size:clamp(21px,3vw,26px)}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:14px;margin-bottom:16px}
+.scen{border-left:3px solid var(--acc);padding:4px 0 4px 14px;margin:0 0 16px}
+.ins{color:var(--mut);font-size:14px;margin:0 0 14px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.opt:hover{border-color:var(--acc)}.opt input{margin-top:4px;width:18px;height:18px;accent-color:var(--acc);flex:none}
+.opt:has(input:checked){border-color:var(--acc);background:var(--acc2)}
+.dis{opacity:.6;pointer-events:none}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}td.c{text-align:center;width:64px}td.c input{width:20px;height:20px;accent-color:var(--acc)}
+.dd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.col h3{font-size:14px;color:var(--mut);margin:0 0 8px;font-weight:600}
+.zone{min-height:220px;border:1px dashed var(--line);border-radius:10px;padding:8px;background:var(--soft)}
+.item{display:flex;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;cursor:grab}
+.item span{flex:1}.item.used{opacity:.35;pointer-events:none}
+.ib{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;min-width:34px;height:34px;cursor:pointer}
+.ib:hover{border-color:var(--acc)}
+.num{font-weight:600;color:var(--acc);width:22px}
+.vals{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:9px 14px;cursor:grab;min-height:44px}
+.chip.sel{border-color:var(--acc);background:var(--acc2)}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.slot{min-height:44px;border:1px dashed var(--acc);border-radius:8px;padding:9px 12px;cursor:pointer;color:var(--mut)}
+.slot.f{border-style:solid;color:var(--ink);background:var(--acc2)}
+.sent{font-size:18px;line-height:2.2}.sent select{font-size:16px;padding:6px 8px;border:1px solid var(--acc);border-radius:6px;background:var(--bg);color:var(--ink);max-width:100%}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding:10px max(4vw,16px);z-index:5}
+.nav div{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--acc)}.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:focus-visible,.ib:focus-visible,.chip:focus-visible,.slot:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:18px 0}
+.tile{border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:var(--bg);color:var(--ink);text-align:left}
+.tile b{display:block}.tile small{color:var(--mut)}.tile.un{border-color:var(--bad)}.tile.mk{border-color:var(--acc);background:var(--acc2)}
+.modal{position:fixed;inset:0;background:color-mix(in srgb,var(--ink) 45%,transparent);display:grid;place-items:center;z-index:9;padding:16px}
+.modal>div{background:var(--bg);border-radius:12px;padding:24px;max-width:460px}
+.score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:center;margin:10px 0 28px}
+.big{font-size:clamp(64px,12vw,104px);line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.verdict{font-weight:600;font-size:20px}.pass{color:var(--acc)}.fail{color:var(--bad)}
+.meter{position:relative;height:14px;background:var(--soft);border:1px solid var(--line);border-radius:7px;margin:10px 0 4px}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--acc);border-radius:7px}
+.meter u{position:absolute;left:70%;top:-6px;bottom:-6px;border-left:2px solid var(--ink)}
+.drow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) 48px;gap:12px;align-items:center;padding:6px 0}
+.dbar{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}.dbar i{display:block;height:100%;background:var(--acc)}
+.rv{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.rv.w{border-left:4px solid var(--bad)}.rv.r{border-left:4px solid var(--acc)}
+.rv p{margin:6px 0}.lab{color:var(--mut);font-size:13px}
+.foot{color:var(--mut);font-size:13px;margin-top:28px}
+@media(max-width:600px){.dd,.score{grid-template-columns:1fr}.trow{grid-template-columns:1fr}.top .ttl{width:100%}.drow{grid-template-columns:minmax(0,1fr) 48px}.drow .dbar{grid-column:1/-1;order:3}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="ttl"><a href="../../index.html" style="color:inherit;margin-right:14px">‹ All exams</a><b>DPX-100</b> · Windows vs Mac Fundamentals</div><div class="meta"><span id="cnt"></span><span class="timer" id="tm" aria-label="Time remaining"></span></div></header>
+<div class="bar"><i id="pb"></i></div>
+<main id="app"></main>
+<div class="nav" id="nav"></div>
+<div id="dlg"></div>
+<script>
+{
+const DOM={P:"Positioning and conversation",C:"Competitive intelligence",T:"Total cost of ownership",U:"Personas",X:"Technical"};
+const TN={mc:"Multiple choice",mr:"Multiple response",goal:"Does this meet the goal?",yn:"Yes / No statements",seq:"Drag and drop: sequence",match:"Drag and drop: match",list:"Select from lists"};
+const SCEN="A 3,000-seat insurance company runs Microsoft 365 E5 with Intune, Entra ID and Defender for Endpoint. The 150-person marketing team insists on Macs. The CIO is worried about creating a second operating model. You need to support the Mac users while keeping a single identity, management and security model.";
+const GOALNOTE="Note: This question is part of a series of questions that present the same scenario. Each question in the series contains a unique solution that might meet the stated goal. Some question sets might have more than one correct solution, while others might not have a correct solution. After you answer a question in this section, you will NOT be able to return to it.";
+const Q=[
+{t:"mc",d:"P",s:"A CIO opens the meeting with: “Our designers love their MacBooks. Why should we even talk?” What is the best response?",o:["Agree that MacBooks are excellent for those users, then ask how the company runs and secures its whole fleet over the next three to five years.","Explain that MacBooks are consumer devices that don’t belong in business.","Show a benchmark proving Windows laptops are faster than MacBooks.","Offer a discount if the designers switch to Windows."],a:0,x:"Respect the device, then widen the lens. The decision IT lives with is the operating model for the whole fleet, not one user’s preference."},
+{t:"mc",d:"P",s:"Which reframe moves an Apple-compete conversation onto the strongest ground for Windows on Dell?",o:["From “which laptop do users prefer?” to “which operating model can IT run securely and cost-effectively for three to five years?”","From “which laptop is faster?” to “which laptop has more RAM?”","From “which brand do users like?” to “which brand is cheaper on day one?”","From “Windows or Mac?” to “Intel or Arm?”"],a:0,x:"Device preference, speed and sticker price are contests a MacBook can win. Fleet operations, security and lifecycle are where a Windows standard is strongest."},
+{t:"mr",d:"P",n:2,s:"Which two statements are honest concessions you can make without weakening your position?",o:["MacBooks have excellent build quality and displays.","Macs typically hold a higher resale value.","Macs cannot be joined to Entra ID.","Intune cannot manage macOS.","Macs never get malware."],a:[0,1],x:"Both are true and buyers already believe them, so conceding them builds credibility. The other three are false and will be disproved in the room."},
+{t:"goal",d:"P",sol:"You enrol the Macs in Intune through Automated Device Enrollment, configure Platform SSO with Entra ID, and onboard them to Defender for Endpoint.",a:true,x:"Intune, Entra ID and Defender for Endpoint all support macOS, so the Macs join the existing identity, management and security model instead of creating a parallel one."},
+{t:"goal",d:"P",sol:"You buy Jamf for the marketing Macs and create a separate identity directory for the marketing team.",a:false,x:"This builds exactly the second operating model the CIO wants to avoid: another management tool, another identity store, another set of processes."},
+{t:"goal",d:"P",sol:"You refuse Macs and replace every marketing device with a Windows laptop, whatever applications the team uses.",a:false,x:"The goal is to support the Mac users. Forcing a swap ignores the requirement and usually loses the relationship with that team."},
+{t:"yn",d:"X",s:"For each of the following statements, select Yes if the statement is true. Otherwise, select No.",r:[["Windows Autopilot lets a new PC ship directly to a user and be configured from the cloud at first sign-in.",true],["Apple’s zero-touch deployment works for Macs bought through any channel, including consumer retail.",false],["Intune can manage macOS devices, including FileVault encryption settings.",true]],x:"Autopilot provides zero-touch Windows provisioning. Apple’s zero-touch enrolment needs devices bought through Apple or an Authorized Reseller and assigned in Apple Business. Intune manages macOS and can enforce FileVault."},
+{t:"yn",d:"X",s:"For each of the following statements, select Yes if the statement is true. Otherwise, select No.",r:[["Hotpatch lets most monthly Windows security updates install without a restart.",true],["With hotpatch, devices never need to restart for updates during the year.",false],["Hotpatch requires Windows 11 Enterprise, version 24H2 or later, and an eligible licence such as Microsoft 365 E3, E5 or Business Premium.",true]],x:"Hotpatch skips the restart in most months, but baseline months still need one. It needs Windows 11 Enterprise 24H2 or later, an eligible licence and Intune management."},
+{t:"yn",d:"C",s:"For each of the following statements, select Yes if the statement is true. Otherwise, select No.",r:[["The MacBook Neo uses an A-series chip, the same family as the iPhone.",true],["The MacBook Neo’s 8 GB of memory can be upgraded later.",false],["The MacBook Neo supports two external displays.",false]],x:"The Neo uses the A18 Pro chip, has 8 GB of memory that can never be upgraded, and supports one external display. These are its real limits over a four-to-five-year life."},
+{t:"yn",d:"T",s:"For each of the following statements, select Yes if the statement is true. Otherwise, select No.",r:[["Commercial Windows 10 Extended Security Updates cost $61 per device in year 1, and the price doubles each year.",true],["Windows 10 virtual machines in Windows 365 or Azure Virtual Desktop receive Extended Security Updates at no additional cost.",true],["A vendor-funded TCO study can be used as-is because it always compares equal configurations.",false]],x:"Commercial ESU runs $61, $122, then $244 per device ($45 in year 1 with Intune or Autopatch). Windows 10 VMs in Windows 365 and AVD get ESU at no extra cost. Vendor-funded studies need checking: who paid, and what was assumed."},
+{t:"mc",d:"X",s:"Which feature lets Mac users sign in with their Entra ID account and get single sign-on to Microsoft apps?",o:["Platform SSO with the Microsoft Enterprise SSO plug-in","Windows Hello for Business","Windows LAPS","Credential Guard"],a:0,x:"Platform SSO, through the Microsoft Enterprise SSO plug-in, connects the macOS login to Entra ID. The other three are Windows-only features."},
+{t:"mc",d:"X",s:"You configure Platform SSO for macOS. Which authentication method is phishing-resistant?",o:["Secure Enclave","Password","SMS one-time code","Security questions"],a:0,x:"Secure Enclave and smart card are the phishing-resistant Platform SSO methods. A password sign-in is not phishing-resistant."},
+{t:"mc",d:"X",s:"Which Windows security feature uses virtualization-based security to protect sign-in credentials from theft?",o:["Credential Guard","BitLocker","Microsoft Defender SmartScreen","Windows Update for Business"],a:0,x:"Credential Guard isolates secrets with virtualization-based security. BitLocker encrypts disks, SmartScreen blocks malicious sites and files, and Windows Update for Business controls updates."},
+{t:"mc",d:"U",s:"A developer must build, sign and publish iOS apps. What should you recommend?",o:["A Mac managed in Intune, because Xcode runs only on macOS.","A Windows laptop with WSL, which runs Xcode.","A Windows 365 Cloud PC, which runs Xcode.","Visual Studio on Windows, which builds and signs iOS apps without any Mac."],a:0,x:"Xcode is macOS-only, and iOS builds need a Mac somewhere in the chain. Concede this persona and keep the Mac inside your management model."},
+{t:"mc",d:"U",s:"A team of engineers runs ISV-certified CAD software and CUDA-based simulation. Which device fits best?",o:["Dell Pro Precision mobile workstation with an NVIDIA RTX PRO GPU","MacBook Neo","Dell Pro 3","Chromebook"],a:0,x:"ISV certification and CUDA need a workstation with an NVIDIA professional GPU. Many engineering applications have no macOS version."},
+{t:"mc",d:"C",s:"Which statement about Apple Business is accurate?",o:["It is free, includes built-in device management for Apple devices, and does not manage Windows or Android.","It costs a monthly fee per managed device.","It manages Apple, Windows and Android devices from one console.","It is available only in the United States."],a:0,x:"Apple Business launched as a free service in April 2026 with built-in MDM, but only for Apple devices. The customer still needs Intune for everything else."},
+{t:"mc",d:"T",s:"A buyer compares a $599 MacBook Neo with a $749 Dell entry laptop. What is the best TCO approach?",o:["Compare equal configurations (memory, storage, ports, warranty, charger) and the four-year cost of management, support, downtime and resale value.","Accept the sticker prices and concede the deal.","State that Dell always has the lower total cost.","Ignore resale value because it favours Mac."],a:0,x:"Sticker price is only the visible cost. A fair model compares like for like and counts every line, including the ones Mac wins, such as resale value."},
+{t:"mc",d:"C",s:"A customer says: “Microsoft 365 Copilot only works properly on Windows.” Which response is accurate?",o:["Copilot also works on Mac. The Windows advantage is integration with Entra ID, Intune, Purview and Windows itself.","Copilot is not available on macOS.","Copilot requires a Copilot+ PC.","Copilot requires a device with an NPU."],a:0,x:"Microsoft 365 Copilot runs on Mac, iPhone and the web. Argue governance and integration, not exclusivity, or the customer will catch the error."},
+{t:"mr",d:"X",n:3,s:"Which three components belong to the Windows security stack you can position as integrated with Intune and Entra ID?",o:["Microsoft Defender for Endpoint","Conditional Access","BitLocker","FileVault","Gatekeeper"],a:[0,1,2],x:"Defender for Endpoint, Conditional Access and BitLocker are managed and reported through Intune and Entra ID. FileVault and Gatekeeper are macOS features."},
+{t:"mr",d:"C",n:2,s:"Which two genuine Mac strengths should you expect a customer to raise?",o:["Long battery life from hardware and software designed together","Tight integration with the iPhone","The broadest compatibility with business peripherals","The widest choice of form factors","Native support for Group Policy"],a:[0,1],x:"Battery life and iPhone integration are real Mac strengths: concede them. Peripheral breadth, form-factor choice and Group Policy are Windows strengths."},
+{t:"mr",d:"T",n:2,s:"Which two cost lines usually favour a single Windows standard over a mixed Windows and Mac estate?",o:["A second management tool and the admin skills to run it","Virtual desktops or rewrites for Windows-only applications","Resale value at end of life","Device build quality","Battery life"],a:[0,1],x:"A second platform adds tooling, skills and app remediation costs. Resale value usually favours Mac, and build quality and battery life aren’t cost lines."},
+{t:"mr",d:"U",n:2,s:"Which two personas usually default to Windows in a fleet recommendation?",o:["Frontline workers on shared devices with specialist peripherals","Finance users who depend on Excel add-ins and ERP clients","iOS app developers","Video editors working in a Mac-based studio"],a:[0,1],x:"Shared devices, peripherals, Excel add-ins and ERP clients favour Windows. iOS developers and Mac-based studios are personas to concede."},
+{t:"seq",d:"X",s:"You need to onboard a new Mac into an Intune-managed estate with zero touch. Which four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",o:["Onboard the Mac to Defender for Endpoint through Intune","Assign the Mac’s serial number to Intune in Apple Business","The user signs in and registers the Mac with Platform SSO","The user powers on the Mac and it enrols in Intune automatically","Install Windows on the Mac with Boot Camp","Create a separate local admin account for every user"],a:[1,3,2,0],x:"Assign the device to the MDM, let Automated Device Enrollment enrol it at first boot, register Platform SSO, then onboard to Defender. Boot Camp isn’t available on Apple silicon Macs."},
+{t:"seq",d:"P",s:"A customer raises an objection about Mac. Which five actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",o:["Give one specific proof point","Acknowledge the part that is true","Listen to the full objection without interrupting","Propose a concrete next step","Reframe from the device to the fleet","Correct the customer immediately","Lower the price"],a:[2,1,4,0,3],x:"Listen, acknowledge, reframe, prove, propose. Correcting the customer or discounting first skips the reframe and weakens your position."},
+{t:"seq",d:"T",s:"A customer still runs 2,000 Windows 10 PCs. Which four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",o:["Compare the yearly ESU cost with a financed refresh","Inventory the devices and check Windows 11 eligibility, including TPM 2.0","Propose a refresh plan with an Autopilot pilot","Price Extended Security Updates for the ineligible devices","Buy three years of ESU for every device without analysis"],a:[1,3,0,2],x:"Inventory and eligibility first, then the ESU cost, then compare it with a refresh, then a concrete plan. Buying three years of ESU for everything ignores that the price doubles every year."},
+{t:"match",d:"X",s:"Match each Windows capability to its closest macOS counterpart. To answer, drag the appropriate macOS feature to each Windows capability. Each feature may be used once, more than once, or not at all.",v:["FileVault","Automated Device Enrollment","Gatekeeper","Platform SSO","Time Machine","Rosetta 2"],g:[["BitLocker",0],["Windows Autopilot",1],["Microsoft Defender SmartScreen",2],["Windows Hello for Business",3]],x:"FileVault encrypts disks like BitLocker; Automated Device Enrollment is Apple’s zero-touch enrolment; Gatekeeper checks apps like SmartScreen; Platform SSO brings passwordless Entra sign-in to the Mac."},
+{t:"match",d:"U",s:"Match each persona to the best recommendation. To answer, drag the appropriate recommendation to each persona. Each recommendation may be used once, more than once, or not at all.",v:["Dell Pro 14 Premium","Dell Pro 3 or a rugged laptop","Dell Pro Precision","A Mac managed in Intune","Windows 365 Cloud PC"],g:[["Executive who travels weekly",0],["Warehouse and field staff",1],["CAD and simulation engineers",2],["iOS app developers",3],["Contractors who need temporary access",4]],x:"Premium design for executives, durability for the field, a workstation for engineers, a managed Mac where macOS is required, and a Cloud PC for short-term access without shipping hardware."},
+{t:"match",d:"C",s:"Classify each claim you might hear in an Apple-compete conversation. To answer, drag Fact or Myth to each claim. Each value may be used once, more than once, or not at all.",v:["Fact","Myth"],g:[["Macs can’t be managed with Intune",1],["Apple Business includes free device management for Apple devices",0],["Microsoft 365 Copilot works on Mac",0],["Macs can’t get malware",1],["Defender for Endpoint supports macOS",0],["The MacBook Neo’s memory can be upgraded",1]],x:"Knowing the facts on both sides is what keeps you credible. Repeating any of the three myths loses the room."},
+{t:"list",d:"X",s:"Complete the sentence by selecting the correct option from each list.",p:["To give a contractor secure access to a Windows-only app from a personal Mac, deploy ",{o:["a Windows 365 Cloud PC","Boot Camp","a second Windows laptop"],a:0}," and control access with ",{o:["Conditional Access","Windows LAPS","BitLocker"],a:0},"."],x:"A Cloud PC delivers the Windows app to any device without shipping hardware, and Conditional Access decides who can connect and from which device."},
+{t:"list",d:"T",s:"Complete the sentence by selecting the correct option from each list.",p:["When a vendor-funded study claims Macs save money, ask ",{o:["who funded the study","which colour the devices were","how many pages it has"],a:0},", which ",{o:["Windows management tools were assumed","Mac models were most popular","countries were surveyed"],a:0},", and whether ",{o:["application remediation","keyboard layouts","marketing costs"],a:0}," was counted."],x:"Funding, the Windows baseline and app remediation are the three places where TCO studies usually tilt. Ask, then build the customer’s own model."}
+];
+Q.forEach((q,i)=>{q.id=i;if(q.t==="goal"){q.s=SCEN}});
+const perm=(n,seed)=>{const p=[...Array(n).keys()];let x=seed*7919+13;for(let k=n-1;k>0;k--){x=x*16807%2147483647;const j=x%(k+1);[p[k],p[j]]=[p[j],p[k]]}return p};
+Q.forEach(q=>{if(q.t==="mc"||q.t==="mr"){const p=perm(q.o.length,q.id+3);q.o=p.map(k=>q.o[k]);q.a=q.t==="mc"?p.indexOf(q.a):q.a.map(k=>p.indexOf(k)).sort((a,b)=>a-b)}
+ if(q.t==="list")q.p.forEach((x,m)=>{if(typeof x!=="string"){const p=perm(x.o.length,q.id*5+m);x.o=p.map(k=>x.o[k]);x.a=p.indexOf(x.a)}})});
+const KEY="dpx100-v2",T0=60*60;
+let st={i:0,a:{},m:[],lock:[],t:T0,done:false};
+let view="q",sel=null,drag=null;
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.a)st=Object.assign(st,s)}catch(e){}
+try{window.claude?.hot?.snapshot?.(()=>st)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const app=document.getElementById("app"),nav=document.getElementById("nav"),dlg=document.getElementById("dlg");
+const L=k=>String.fromCharCode(65+k);
+const ans=q=>st.a[q.id];
+function done(q){const a=ans(q);if(a===undefined||a===null)return false;
+ if(q.t==="mr")return a.length>0;if(q.t==="yn")return a.filter(v=>v!==null&&v!==undefined).length===q.r.length;
+ if(q.t==="seq")return a.length===q.a.length;if(q.t==="match")return Object.keys(a).length===q.g.length;
+ if(q.t==="list")return a.filter(v=>v!==null&&v!==undefined).length===q.p.filter(x=>typeof x!=="string").length;return true}
+function score(q){const a=ans(q);if(a===undefined)return 0;
+ if(q.t==="mc"||q.t==="goal")return a===q.a?1:0;
+ if(q.t==="mr"){const c=a.filter(x=>q.a.includes(x)).length,w=a.length-c;return Math.max(0,c-w)/q.a.length}
+ if(q.t==="yn")return q.r.filter((r,k)=>a[k]===r[1]).length/q.r.length;
+ if(q.t==="seq")return q.a.filter((v,k)=>a[k]===v).length/q.a.length;
+ if(q.t==="match")return q.g.filter((g,k)=>a[k]===g[1]).length/q.g.length;
+ if(q.t==="list"){const sl=q.p.filter(x=>typeof x!=="string");return sl.filter((x,k)=>a[k]===x.a).length/sl.length}return 0}
+function txt(q,a){if(a===undefined||a===null)return "No answer";
+ if(q.t==="mc")return L(a)+". "+q.o[a];if(q.t==="goal")return a?"Yes":"No";
+ if(q.t==="mr")return a.length?a.map(k=>L(k)+". "+q.o[k]).join(" · "):"No answer";
+ if(q.t==="yn")return q.r.map((r,k)=>(a[k]===true?"Yes":a[k]===false?"No":"—")).join(" · ");
+ if(q.t==="seq")return a.length?a.map((k,n)=>(n+1)+". "+q.o[k]).join("  "):"No answer";
+ if(q.t==="match")return q.g.map((g,k)=>g[0]+": "+(a[k]!==undefined?q.v[a[k]]:"—")).join(" · ");
+ if(q.t==="list"){let n=0;return q.p.map(x=>typeof x==="string"?x:(a[n++]!==undefined&&a[n-1]!==null?"["+x.o[a[n-1]]+"]":"[—]")).join("")}return ""}
+function key(q){if(q.t==="yn")return q.r.map(r=>r[1]);if(q.t==="match"){const o={};q.g.forEach((g,k)=>o[k]=g[1]);return o}
+ if(q.t==="list")return q.p.filter(x=>typeof x!=="string").map(x=>x.a);return q.a}
+function body(q,lk){const a=ans(q),dis=lk?" disabled":"";
+ if(q.t==="mc"||q.t==="goal"){const o=q.t==="goal"?["Yes","No"]:q.o;
+  return o.map((t,k)=>{const v=q.t==="goal"?(k===0):k;const c=a===v?" checked":"";return `<label class="opt"><input type="radio" name="r${q.id}" data-k="${k}"${c}${dis}><span>${q.t==="goal"?"":L(k)+". "}${esc(t)}</span></label>`}).join("")}
+ if(q.t==="mr"){const s=a||[];return `<p class="ins">Each correct answer presents part of the solution. Choose ${q.n}.</p>`+q.o.map((t,k)=>`<label class="opt"><input type="checkbox" data-k="${k}"${s.includes(k)?" checked":""}${dis}><span>${L(k)}. ${esc(t)}</span></label>`).join("")}
+ if(q.t==="yn"){const s=a||[];return `<div class="tbl"><table><thead><tr><th>Statement</th><th>Yes</th><th>No</th></tr></thead><tbody>`+q.r.map((r,k)=>`<tr><td>${esc(r[0])}</td><td class="c"><input type="radio" name="y${q.id}_${k}" aria-label="Yes" data-k="${k}" data-v="1"${s[k]===true?" checked":""}${dis}></td><td class="c"><input type="radio" name="y${q.id}_${k}" aria-label="No" data-k="${k}" data-v="0"${s[k]===false?" checked":""}${dis}></td></tr>`).join("")+`</tbody></table></div>`}
+ if(q.t==="seq"){const s=a||[];return `<div class="dd"><div class="col"><h3>Actions</h3><div class="zone">`+q.o.map((t,k)=>`<div class="item${s.includes(k)?" used":""}" draggable="true" data-drag="s${k}"><span>${esc(t)}</span><button class="ib" data-act="sadd" data-k="${k}" aria-label="Add to answer area">→</button></div>`).join("")+`</div></div><div class="col"><h3>Answer area (${q.a.length} actions)</h3><div class="zone" data-drop="seq">`+(s.length?s.map((k,n)=>`<div class="item"><b class="num">${n+1}</b><span>${esc(q.o[k])}</span><button class="ib" data-act="sup" data-k="${n}" aria-label="Move up">↑</button><button class="ib" data-act="sdn" data-k="${n}" aria-label="Move down">↓</button><button class="ib" data-act="sdel" data-k="${n}" aria-label="Remove">✕</button></div>`).join(""):`<p class="ins" style="padding:8px">Drag actions here, or use the → buttons.</p>`)+`</div></div></div>`}
+ if(q.t==="match"){const s=a||{};return `<h3 class="ins">Values${sel!==null?" · tap a target to place “"+esc(q.v[sel])+"”":""}</h3><div class="vals">`+q.v.map((t,k)=>`<button class="chip${sel===k?" sel":""}" draggable="true" data-drag="v${k}" data-act="pick" data-k="${k}">${esc(t)}</button>`).join("")+`</div>`+q.g.map((g,k)=>`<div class="trow"><span>${esc(g[0])}</span><button class="slot${s[k]!==undefined?" f":""}" data-drop="t${k}" data-act="place" data-k="${k}">${s[k]!==undefined?esc(q.v[s[k]])+" ✕":"Drop a value here"}</button></div>`).join("")}
+ if(q.t==="list"){const s=a||[];let n=0;return `<p class="sent">`+q.p.map(x=>{if(typeof x==="string")return esc(x);const j=n++;return `<select data-k="${j}" aria-label="Answer ${j+1}"${dis}><option value="">Select…</option>${x.o.map((o,k)=>`<option value="${k}"${s[j]===k?" selected":""}>${esc(o)}</option>`).join("")}</select>`}).join("")+`</p>`}return ""}
+function showQ(){const q=Q[st.i],lk=st.lock.includes(q.id),mk=st.m.includes(q.id);
+ app.innerHTML=`<div class="qhead"><span>Question ${st.i+1} of ${Q.length}</span><span class="pill">${TN[q.t]}</span>${mk?'<span class="pill mk">Marked for review</span>':""}</div>`+
+ (q.t==="goal"?`<div class="note">${GOALNOTE}</div><p class="scen">${esc(SCEN)}</p><p><b>Solution:</b> ${esc(q.sol)}</p><h2>Does this meet the goal?</h2>`:`<h2>${esc(q.s)}</h2>`)+
+ (lk?`<div class="note">You answered this question and can no longer change it.</div>`:"")+`<div class="${lk?"dis":""}">${body(q,lk)}</div>`;
+ nav.innerHTML=`<div><button class="btn" data-act="prev"${st.i===0?" disabled":""}>Previous</button><button class="btn" data-act="mark">${mk?"Unmark":"Mark for review"}</button></div><div><button class="btn" data-act="review">Review</button>${st.i<Q.length-1?'<button class="btn p" data-act="next">Next</button>':'<button class="btn p" data-act="review">Finish</button>'}</div>`}
+function showReview(){const un=Q.filter(q=>!done(q)).length;
+ app.innerHTML=`<h1>Review your answers</h1><p class="ins">${un?un+" question"+(un>1?"s are":" is")+" incomplete. ":"All questions are answered. "}Questions in the “Does this meet the goal?” series cannot be changed once answered.</p><div class="grid">`+Q.map((q,i)=>{const d=done(q),m=st.m.includes(q.id),lk=st.lock.includes(q.id);return `<button class="tile${!d?" un":""}${m?" mk":""}" data-act="goto" data-k="${i}"><b>Question ${i+1}</b><small>${lk?"Locked":d?"Answered":"Incomplete"}${m?" · Marked":""}</small></button>`}).join("")+`</div>`;
+ nav.innerHTML=`<div><button class="btn" data-act="back">Back to question ${st.i+1}</button></div><div><button class="btn p" data-act="end">End exam</button></div>`}
+function showResult(){const tot=Q.reduce((s,q)=>s+score(q),0),sc=Math.round(tot/Q.length*1000),ok=sc>=700;
+ const dm=Object.keys(DOM).map(k=>{const qs=Q.filter(q=>q.d===k);return [DOM[k],Math.round(qs.reduce((s,q)=>s+score(q),0)/qs.length*100)]});
+ app.innerHTML=`<h1>Score report</h1><div class="score"><div><div class="big">${sc}</div><div class="lab">out of 1,000 · passing score 700</div></div><div><p class="verdict ${ok?"pass":"fail"}">${ok?"Pass":"Not passed yet"}</p><div class="meter"><i style="width:${sc/10}%"></i><u title="Passing score"></u></div><p class="lab">${ok?"You can move on to DPX-200 Associate.":"Review the explanations below, then retake the exam."}</p></div></div><h2>Performance by skill area</h2>`+
+ dm.map(d=>`<div class="drow"><span>${esc(d[0])}</span><div class="dbar"><i style="width:${d[1]}%"></i></div><b style="text-align:right">${d[1]}%</b></div>`).join("")+`<h2 style="margin-top:28px">Question review</h2>`+
+ Q.map((q,i)=>{const s=score(q),full=s===1;return `<div class="rv ${full?"r":"w"}"><div class="qhead"><span>Question ${i+1}</span><span class="pill">${TN[q.t]}</span><span class="pill">${full?"Correct":s>0?"Partial credit":"Incorrect"}</span></div><p><b>${esc(q.t==="goal"?"Solution: "+q.sol:q.s)}</b></p><p><span class="lab">Your answer:</span> ${esc(txt(q,ans(q)))}</p><p><span class="lab">Correct answer:</span> ${esc(txt(q,key(q)))}</p><p>${esc(q.x)}</p></div>`}).join("")+`<p class="foot">30 questions · 60 minutes · partial credit on multi-part questions · content current as of November 2026.</p>`;
+ nav.innerHTML=`<div></div><div><button class="btn p" data-act="retake">Retake exam</button></div>`}
+function lockCur(){const q=Q[st.i];if(q.t==="goal"&&done(q)&&!st.lock.includes(q.id))st.lock.push(q.id)}
+function render(){document.getElementById("cnt").textContent=st.done?"Completed":`${Object.keys(st.a).filter(k=>done(Q[k])).length} of ${Q.length} answered`;
+ document.getElementById("pb").style.width=(st.done?100:(st.i+1)/Q.length*100)+"%";
+ if(st.done)showResult();else if(view==="review")showReview();else showQ();save()}
+function tick(){if(st.done)return;st.t=Math.max(0,st.t-1);const m=Math.floor(st.t/60),s=st.t%60;document.getElementById("tm").textContent=`${m}:${String(s).padStart(2,"0")} left`;if(st.t===0){st.done=true;render()}else if(st.t%10===0)save()}
+function finish(){st.done=true;dlg.innerHTML="";window.scrollTo(0,0);render()}
+function setA(v){st.a[Q[st.i].id]=v;render()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const act=b.dataset.act,k=+b.dataset.k,q=Q[st.i];
+ if(act==="next"){lockCur();sel=null;st.i++;render();window.scrollTo(0,0)}
+ else if(act==="prev"){lockCur();sel=null;st.i--;render();window.scrollTo(0,0)}
+ else if(act==="mark"){const p=st.m.indexOf(q.id);p<0?st.m.push(q.id):st.m.splice(p,1);render()}
+ else if(act==="review"){lockCur();view="review";render();window.scrollTo(0,0)}
+ else if(act==="back"){view="q";render()}
+ else if(act==="goto"){st.i=k;view="q";sel=null;render();window.scrollTo(0,0)}
+ else if(act==="end"){const un=Q.filter(x=>!done(x)).length;dlg.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><div><h2>End the exam?</h2><p>${un?un+" question"+(un>1?"s are":" is")+" incomplete. ":""}You won’t be able to change your answers after this.</p><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" data-act="cancel">Cancel</button><button class="btn p" data-act="confirm">End exam</button></div></div></div>`}
+ else if(act==="cancel")dlg.innerHTML="";
+ else if(act==="confirm")finish();
+ else if(act==="retake"){st={i:0,a:{},m:[],lock:[],t:T0,done:false};view="q";render();window.scrollTo(0,0)}
+ else if(act==="sadd"){const s=(ans(q)||[]).slice();if(!s.includes(k)&&s.length<q.a.length){s.push(k);setA(s)}}
+ else if(act==="sup"||act==="sdn"){const s=ans(q).slice(),j=act==="sup"?k-1:k+1;if(j>=0&&j<s.length){[s[k],s[j]]=[s[j],s[k]];setA(s)}}
+ else if(act==="sdel"){const s=ans(q).slice();s.splice(k,1);setA(s)}
+ else if(act==="pick"){sel=sel===k?null:k;render()}
+ else if(act==="place"){const s=Object.assign({},ans(q)||{});if(sel!==null){s[k]=sel;sel=null}else if(s[k]!==undefined){delete s[k]}else return;setA(s)}});
+document.addEventListener("change",e=>{const el=e.target,q=Q[st.i];if(!el.closest("#app")||st.done||st.lock.includes(q.id))return;const k=+el.dataset.k;
+ if(q.t==="mc")setA(k);else if(q.t==="goal")setA(k===0);
+ else if(q.t==="mr"){let s=(ans(q)||[]).slice();if(el.checked){if(s.length>=q.n){el.checked=false;return}s.push(k)}else s=s.filter(x=>x!==k);setA(s.sort((a,b)=>a-b))}
+ else if(q.t==="yn"){const s=(ans(q)||q.r.map(()=>null)).slice();s[k]=el.dataset.v==="1";setA(s)}
+ else if(q.t==="list"){const n=q.p.filter(x=>typeof x!=="string").length,s=(ans(q)||Array(n).fill(null)).slice();s[k]=el.value===""?null:+el.value;setA(s)}});
+document.addEventListener("dragstart",e=>{const d=e.target.closest("[data-drag]");if(!d)return;drag=d.dataset.drag;try{e.dataTransfer.setData("text/plain",drag)}catch(x){}});
+document.addEventListener("dragover",e=>{if(e.target.closest("[data-drop]"))e.preventDefault()});
+document.addEventListener("drop",e=>{const z=e.target.closest("[data-drop]");if(!z||!drag)return;e.preventDefault();const q=Q[st.i],t=z.dataset.drop;
+ if(q.t==="seq"&&t==="seq"&&drag[0]==="s"){const k=+drag.slice(1),s=(ans(q)||[]).slice();if(!s.includes(k)&&s.length<q.a.length){s.push(k);setA(s)}}
+ else if(q.t==="match"&&t[0]==="t"&&drag[0]==="v"){const s=Object.assign({},ans(q)||{});s[+t.slice(1)]=+drag.slice(1);sel=null;setA(s)}drag=null});
+render();tick();setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
